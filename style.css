@@ -1,0 +1,68 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700&display=swap");
+:root { color-scheme: dark; --bg:#0b0909; --card:#161112; --field:#0f0c0d; --line:#3a2a24; --text:#e9dfd0; --mute:#a5978a; --blood:#8e1b12; --blood-hi:#c0392b; --gold:#d6ac62; --ok:#86c47a; --bad:#ff8674;
+  --title:"Cinzel", "Trajan Pro", Georgia, serif; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; padding-bottom:40px; color:var(--text); font:16px/1.45 "Alegreya Sans", system-ui, sans-serif;
+  background:radial-gradient(ellipse 90% 420px at 50% -60px, #4a120d 0%, transparent 70%), var(--bg) fixed; }
+header, nav, main { max-width:940px; margin:0 auto; padding:0 14px; }
+header { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; padding-top:26px; }
+h1, h2, h3 { font-family:var(--title); letter-spacing:.04em; }
+h1 { font-size:26px; font-weight:800; margin:0; color:var(--gold); text-shadow:0 2px 0 #000, 0 0 18px #7a1a1088; }
+h1 small { display:block; font:400 14px "Alegreya Sans", sans-serif; letter-spacing:.3em; text-transform:uppercase; color:var(--mute); text-shadow:none; }
+h2 { font-size:17px; margin:0 0 12px; padding-bottom:8px; color:var(--gold); border-bottom:1px solid var(--line); }
+h2::before { content:"◆"; color:var(--blood-hi); font-size:11px; margin-right:9px; vertical-align:2px; }
+h3 { font-size:14px; margin:18px 0 8px; color:var(--text); }
+nav { display:flex; gap:4px; margin-top:20px; margin-bottom:16px; border-bottom:1px solid var(--line); }
+nav button { flex:1; font-family:var(--title); letter-spacing:.08em; background:transparent; border:0; border-bottom:3px solid transparent; border-radius:0; color:var(--mute); padding:11px; }
+nav button:hover { color:var(--text); filter:none; }
+nav button.on { color:var(--gold); border-bottom-color:var(--blood-hi); background:linear-gradient(transparent, #8e1b1233); }
+section { display:none; } section.on { display:block; }
+.card { position:relative; background:linear-gradient(#1b1415, var(--card)); border:1px solid var(--line); border-radius:4px; padding:18px; margin-bottom:14px; box-shadow:0 8px 24px #0008, inset 0 0 0 1px #000; }
+.card::before, .card::after { content:""; position:absolute; width:14px; height:14px; border:2px solid var(--gold); opacity:.7; }
+.card::before { top:-1px; left:-1px; border-right:0; border-bottom:0; }
+.card::after { bottom:-1px; right:-1px; border-left:0; border-top:0; }
+.row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; align-items:center; }
+input, select, button { font:inherit; color:var(--text); background:var(--field); border:1px solid var(--line); border-radius:3px; padding:8px 11px; }
+input:focus-visible, select:focus-visible, button:focus-visible { outline:2px solid var(--gold); outline-offset:1px; }
+input[type=number] { width:100px; }
+input[type=checkbox] { accent-color:var(--blood-hi); }
+input[list] { flex:1; min-width:220px; }
+button { cursor:pointer; font-weight:700; background:linear-gradient(#a8261a, var(--blood)); border-color:#c9553f; }
+button:hover { filter:brightness(1.2); }
+button.ghost, button.danger { background:transparent; border-color:var(--line); font-weight:500; }
+button.danger { color:var(--bad); }
+ul { list-style:none; margin:0; padding:0; }
+li { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 10px; border-left:2px solid var(--blood); background:#ffffff06; margin-top:5px; }
+li button { padding:1px 10px; background:transparent; border-color:var(--line); }
+.gem { display:inline-block; width:10px; height:10px; margin:0 9px 0 2px; transform:rotate(45deg); background:var(--c); box-shadow:0 0 8px var(--c); }
+.Ruby { --c:#e0392f; } .Sapphire { --c:#3f7fe0; } .Emerald { --c:#35b566; } .Topaz { --c:#e5b83b; }
+.Amethyst { --c:#a45bd6; } .Diamond { --c:#dfe9f2; } .Skull { --c:#b9ab92; }
+.hint { color:var(--mute); font-size:14px; margin:4px 0 8px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:10px; }
+.grid label { display:flex; flex-direction:column; justify-content:space-between; font-size:13px; color:var(--mute); gap:4px; }
+.grid input { width:100%; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums; }
+th, td { text-align:left; padding:7px 9px; border-bottom:1px solid #2a1f1d; vertical-align:top; }
+th { color:var(--gold); font-weight:500; font-size:12px; letter-spacing:.1em; text-transform:uppercase; }
+tr:hover td { background:#ffffff05; }
+td input[type=number] { width:66px; padding:4px 6px; }
+.missing { color:var(--bad); font-weight:700; } .ok { color:var(--ok); }
+.checks label { font-size:15px; margin-right:8px; }
+.ic { display:inline-block; width:30px; height:30px; flex:none; border-radius:3px; vertical-align:middle; margin-right:9px; }
+span.ic { border:1px dashed var(--line); }
+.mat { display:flex; align-items:center; gap:4px; max-width:560px; padding:4px 0; border-bottom:1px solid #2a1f1d; }
+.mat span:not(.ic) { flex:1; min-width:0; overflow-wrap:anywhere; }
+.mat input { width:36%; max-width:150px; min-width:0; flex:none; text-align:right; }
+td input[type=text] { width:66px; padding:4px 6px; }
+input.bad { border-color:var(--bad); }
+.file, .file input { max-width:100%; min-width:0; }
+.runes { display:grid; grid-template-columns:repeat(11, minmax(0,1fr)); gap:5px; }
+.rune { display:flex; flex-direction:column; align-items:center; gap:3px; padding:5px 3px; font-size:13px; border:1px solid var(--r); border-radius:3px; background:color-mix(in srgb, var(--r) 18%, transparent); }
+.rune .ic { width:40px; height:40px; margin:0; }
+.rune input { width:100%; min-width:0; padding:3px; text-align:center; }
+.lend { --r:#b4561f; } .rare { --r:#a8921f; } .magic { --r:#2f4f8f; }
+@media (max-width:760px) { .runes { grid-template-columns:repeat(auto-fill, minmax(60px,1fr)); } }
+details { margin:6px 0; } summary { cursor:pointer; padding:4px 0; }
+.mark { display:inline-flex; gap:6px; align-items:center; white-space:nowrap; } .mark input { width:5em; }
+[data-act] { margin-top:4px; } .undo { text-align:right; }

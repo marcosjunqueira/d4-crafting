@@ -1,0 +1,6 @@
+# inventário pessoal
+meu-inventario.json
+d4-planner*.json
+# gerados
+dist/
+.cloudflare/

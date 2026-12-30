@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D4 — Planejador de Crafting</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><small>Diablo IV</small>Planejador de Crafting</h1>
+  <label>Classe <select id="cls"></select></label>
+</header>
+<nav id="tabs">
+  <button data-tab="goals">Metas</button>
+  <button data-tab="inv">Inventário</button>
+  <button data-tab="plan">Plano</button>
+</nav>
+
+<main>
+<section id="goals">
+  <div class="card">
+    <h2>Gemas</h2>
+    <form id="gemForm" class="row">
+      <input name="qty" type="number" min="1" value="1" required aria-label="Quantidade">
+      <select name="tier" aria-label="Tier"></select>
+      <select name="type" aria-label="Tipo"></select>
+      <button>Adicionar</button>
+    </form>
+    <ul id="gemList"></ul>
+  </div>
+
+  <div class="card">
+    <h2>Itens únicos e míticos</h2>
+    <form id="itemForm" class="row">
+      <input name="name" list="itemNames" placeholder="Nome do item (digite para buscar)" required aria-label="Item">
+      <datalist id="itemNames"></datalist>
+      <select name="method" aria-label="Como obter">
+        <option value="drop">Dropar no boss</option>
+        <option value="upgrade">Tornar mítico (Cubo: 5 Faíscas, vira item Criado)</option>
+      </select>
+      <button>Adicionar</button>
+    </form>
+    <p class="hint" id="itemError"></p>
+    <ul id="itemList"></ul>
+  </div>
+
+  <div class="card">
+    <h2>Mítico aleatório por slot (Joalheiro)</h2>
+    <p class="hint">Não conta como item Criado.</p>
+    <form id="mythicForm" class="row">
+      <input name="qty" type="number" min="1" value="1" required aria-label="Quantidade">
+      <select name="slot" aria-label="Slot"></select>
+      <button>Adicionar</button>
+    </form>
+    <ul id="mythicList"></ul>
+  </div>
+
+  <div class="card">
+    <h2>Item com atributos específicos</h2>
+    <p class="hint">Vale para itens Rare e Legendary. O Cubo não troca afixos de itens únicos.</p>
+    <form id="affixForm">
+      <div class="row">
+        <input name="label" placeholder="Apelido (ex.: meu anel)" aria-label="Apelido">
+        <select name="slot" aria-label="Slot"></select>
+        <input name="qty" type="number" min="1" value="1" required aria-label="Quantidade">
+      </div>
+      <div id="affixRows"></div>
+      <div class="row">
+        <button type="button" id="addAffix" class="ghost">+ atributo</button>
+      </div>
+      <div class="row checks">
+        <label><input type="checkbox" name="upgrade"> Subir de Rare para Legendary</label>
+        <label><input type="checkbox" name="values"> Re-rolar valores</label>
+        <label><input type="checkbox" name="transfigure"> Transfigurar no fim</label>
+      </div>
+      <button>Adicionar item</button>
+    </form>
+    <ul id="affixList"></ul>
+  </div>
+</section>
+
+<section id="inv">
+  <p class="hint">Salva sozinho enquanto você digita, neste navegador. Aceita <b>51,2K</b> ou <b>8,5M</b>; Enter vai para o próximo campo.</p>
+  <div class="card"><h2>Materiais, na ordem do jogo</h2><div id="invMats"></div></div>
+  <div class="card"><h2>Gemas que já tenho</h2><div id="invGems" class="scroll"></div></div>
+  <div class="card"><h2>Outros</h2><div id="invOther"></div></div>
+  <div class="card"><h2>Runas, na ordem do jogo</h2><div id="invRunes" class="runes"></div></div>
+  <div class="card">
+    <h2>Backup</h2>
+    <div class="row">
+      <button type="button" id="export" class="ghost">Exportar JSON</button>
+      <label class="file">Importar <input type="file" id="import" accept="application/json"></label>
+      <button type="button" id="clear" class="danger">Apagar tudo</button>
+    </div>
+  </div>
+</section>
+
+<section id="plan"></section>
+</main>
+
+<script src="data/recipes.js"></script>
+<script src="data/items.js"></script>
+<script src="i18n/pt-BR.js"></script>
+<script src="data/names.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
