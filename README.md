@@ -18,8 +18,9 @@ Termos do jogo ficam em `i18n/pt-BR.js`. Vazio = mostra o inglês.
 
 ## Publicar
 
-```sh
-./publicar.sh && npx --yes cf@latest deploy dist
-```
+Todo push na `main` roda os testes e publica em https://d4-crafting.marcos-junqueira.workers.dev
+(Cloudflare Workers, só arquivos estáticos). Ver `.github/workflows/deploy.yml`.
 
-No ar em https://d4-crafting.marcos-junqueira.workers.dev (Cloudflare Workers, só arquivos estáticos).
+O workflow usa os segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` do repositório.
+
+À mão: `./publicar.sh && npx --yes cf@latest deploy dist`
